@@ -1,13 +1,9 @@
-import React, { useState, ReactNode } from "react";
+import React, { useState } from "react";
 import Topbar from "@/components/Topbar";
 import { NavLink, Outlet } from "react-router-dom";
 import { Home, Heart, User, LogOut } from "lucide-react";
 
-interface DonorLayoutProps {
-  children?: ReactNode;
-}
-
-export default function DonorLayout({ children }: DonorLayoutProps) {
+export default function DonorLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const menuItems = [
@@ -26,9 +22,8 @@ export default function DonorLayout({ children }: DonorLayoutProps) {
     <div className="flex h-screen bg-[var(--bg)] text-[var(--text)] transition-colors duration-300">
       {/* Sidebar */}
       <aside className="w-64 bg-[var(--card)] border-r border-slate-200 dark:border-slate-700 p-4 hidden md:flex flex-col transition-colors duration-300">
-        <h2 className="text-xl font-semibold mb-6">
-          Donor Panel
-        </h2>
+        <h2 className="text-xl font-semibold mb-6">Donor Panel</h2>
+
         <nav className="flex-1 flex flex-col gap-2">
           {menuItems.map((item) => (
             <NavLink
@@ -62,7 +57,7 @@ export default function DonorLayout({ children }: DonorLayoutProps) {
       <div className="flex flex-col flex-1">
         <Topbar />
         <main className="flex-1 overflow-y-auto scrollbar-none p-6">
-          {children || <Outlet />}
+          <Outlet />
         </main>
       </div>
     </div>

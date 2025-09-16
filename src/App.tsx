@@ -18,6 +18,8 @@ import Movement from "./pages/Movement";
 import Security from "./pages/Security";
 import Login from "./pages/Login";
 import DonorDashboard from "./pages/DonorDashboard";
+import DonorDonations from "./pages/DonorDonations";
+import DonorProfile from "./pages/DonorProfile";
 import Donations from "./pages/Donations";
 
 import ProtectedRoute from "@/components/ProtectedRoute";
@@ -176,17 +178,19 @@ export default function App() {
           }
         />
 
-        {/* Donor-only layout */}
+        {/* Donor-only layout with nested routes */}
         <Route
           path="/donor-dashboard"
           element={
             <ProtectedRoute allowedRoles={["Donor"]}>
-              <DonorLayout>
-                <DonorDashboard />
-              </DonorLayout>
+              <DonorLayout />
             </ProtectedRoute>
           }
-        />
+        >
+          <Route index element={<DonorDashboard />} />
+          <Route path="donations" element={<DonorDonations />} />
+          <Route path="profile" element={<DonorProfile />} />
+        </Route>
 
         {/* Default redirect */}
         <Route path="*" element={<RedirectByRole />} />

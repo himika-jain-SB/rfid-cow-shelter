@@ -1,4 +1,3 @@
-// src/types.ts
 export type Gender = "Male" | "Female";
 export type AlertType = "VaccinationDue" | "Sick" | "Feeding" | "Isolation" | "Info";
 
@@ -52,6 +51,17 @@ export interface Animal {
   movements: MovementLog[];
 }
 
+/* ----------------- NEW: Donations & Notifications ----------------- */
+
+export interface Donation {
+  id: string;
+  donorId: string;         // link to donor
+  amount: number;           // amount in ₹
+  date: string;              // donation date
+  purpose: string;           // reason
+  receiptUrl?: string;       // optional receipt PDF
+}
+
 export interface Donor {
   id: string;
   name: string;
@@ -59,6 +69,7 @@ export interface Donor {
   phone?: string;
   animalsSponsored: string[]; // animal ids
   totalDonated: number;
+  donations?: Donation[];     // ✅ NEW
 }
 
 export interface Alert {
@@ -82,21 +93,6 @@ export interface User {
   id: string;
   name: string;
   role: "Admin" | "Vet" | "Caretaker" | "Donor";
-}
-
-/* ----------------- NEW: Donations & Notifications ----------------- */
-
-/**
- * Donation record stored in the client (and later in your backend).
- */
-export interface Donation {
-  id: string;
-  donorId: string;    // link to donor (or anonymous)
-  donorName: string;
-  amount: number;     // number (₹)
-  txnId?: string;     // optional transaction id from gateway
-  createdAt: string;  // ISO timestamp
-  note?: string;
 }
 
 /**
